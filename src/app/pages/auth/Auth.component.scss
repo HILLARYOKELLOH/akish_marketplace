@@ -1,0 +1,547 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+// ── Variables ──────────────────────────────────────
+$brand:       #C8975A;
+$brand-dark:  #A6783D;
+$dark:        #0F0E0C;
+$dark-2:      #1A1916;
+$dark-3:      #242320;
+$text:        #E8E4DC;
+$text-muted:  #8A8578;
+$border:      rgba(255,255,255,0.08);
+$success:     #4CAF78;
+$error:       #E05252;
+
+// ── Reset ──────────────────────────────────────────
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+// ── Wrapper ────────────────────────────────────────
+.auth-wrapper {
+  display: flex;
+  min-height: 100vh;
+  font-family: 'DM Sans', sans-serif;
+  background: $dark;
+  color: $text;
+}
+
+// ── Brand Panel ────────────────────────────────────
+.brand-panel {
+  flex: 1;
+  background: $dark-2;
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+
+  // Subtle texture
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 20%, rgba($brand, 0.12) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 80%, rgba($brand, 0.06) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  // Grid lines
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+
+  @media (max-width: 768px) {
+    display: none;
+  }
+}
+
+.brand-content {
+  position: relative;
+  z-index: 1;
+}
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 3rem;
+
+  .logo-icon {
+    width: 40px;
+    height: 40px;
+    background: $brand;
+    color: $dark;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+  }
+
+  .logo-text {
+    font-size: 1.4rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+}
+
+.brand-headline {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.5rem, 4vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+  color: $text;
+
+  em {
+    font-style: italic;
+    color: $brand;
+  }
+}
+
+.brand-sub {
+  color: $text-muted;
+  font-size: 1rem;
+  line-height: 1.7;
+  max-width: 340px;
+  margin-bottom: 2.5rem;
+}
+
+.brand-stats {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .stat-number {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: $brand;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    color: $text-muted;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .stat-divider {
+    width: 1px;
+    height: 40px;
+    background: $border;
+  }
+}
+
+// ── Floating Cards ─────────────────────────────────
+.floating-cards {
+  position: relative;
+  height: 200px;
+  z-index: 1;
+}
+
+.float-card {
+  position: absolute;
+  background: $dark-3;
+  border: 1px solid $border;
+  border-radius: 16px;
+  padding: 0.9rem 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+  animation: float 6s ease-in-out infinite;
+
+  .card-img {
+    font-size: 1.8rem;
+    width: 44px;
+    height: 44px;
+    background: rgba($brand, 0.1);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .card-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .card-name {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: $text;
+  }
+
+  .card-price {
+    font-size: 0.75rem;
+    color: $brand;
+    font-weight: 600;
+  }
+
+  &.card-1 {
+    left: 0;
+    bottom: 40px;
+    animation-delay: 0s;
+  }
+
+  &.card-2 {
+    left: 45%;
+    bottom: 80px;
+    animation-delay: 2s;
+  }
+
+  &.card-3 {
+    right: 0;
+    bottom: 20px;
+    animation-delay: 4s;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-12px); }
+}
+
+// ── Form Panel ─────────────────────────────────────
+.form-panel {
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background: $dark;
+
+  @media (max-width: 768px) {
+    max-width: 100%;
+  }
+}
+
+.form-container {
+  width: 100%;
+  max-width: 400px;
+  animation: slideUp 0.5s ease-out;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+// ── Tab Switcher ───────────────────────────────────
+.tab-switcher {
+  display: flex;
+  background: $dark-2;
+  border-radius: 12px;
+  padding: 4px;
+  margin-bottom: 2rem;
+  position: relative;
+  border: 1px solid $border;
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 0.65rem;
+  border: none;
+  background: transparent;
+  color: $text-muted;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: 9px;
+  transition: color 0.2s;
+  position: relative;
+  z-index: 1;
+
+  &.active {
+    color: $dark;
+  }
+}
+
+.tab-indicator {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: calc(50% - 4px);
+  height: calc(100% - 8px);
+  background: $brand;
+  border-radius: 9px;
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+
+  &.right {
+    transform: translateX(calc(100% + 0px));
+  }
+}
+
+// ── Form Header ────────────────────────────────────
+.form-header {
+  margin-bottom: 1.5rem;
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+    color: $text;
+  }
+
+  p {
+    color: $text-muted;
+    font-size: 0.9rem;
+  }
+}
+
+// ── Alerts ─────────────────────────────────────────
+.alert {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  font-size: 0.875rem;
+  margin-bottom: 1.25rem;
+  animation: fadeIn 0.3s ease;
+
+  .alert-icon {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  &.alert-success {
+    background: rgba($success, 0.1);
+    border: 1px solid rgba($success, 0.3);
+    color: $success;
+
+    .alert-icon {
+      background: rgba($success, 0.2);
+    }
+  }
+
+  &.alert-error {
+    background: rgba($error, 0.1);
+    border: 1px solid rgba($error, 0.3);
+    color: $error;
+
+    .alert-icon {
+      background: rgba($error, 0.2);
+    }
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+// ── Form Fields ────────────────────────────────────
+.field-group {
+  margin-bottom: 1.1rem;
+
+  label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: $text-muted;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .forgot-link {
+    text-transform: none;
+    letter-spacing: 0;
+    color: $brand;
+    font-size: 0.8rem;
+    font-weight: 400;
+    text-decoration: none;
+
+    &:hover { text-decoration: underline; }
+  }
+}
+
+.input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  .input-icon {
+    position: absolute;
+    left: 1rem;
+    color: $text-muted;
+    display: flex;
+    align-items: center;
+    pointer-events: none;
+  }
+
+  input {
+    width: 100%;
+    padding: 0.85rem 1rem 0.85rem 2.8rem;
+    background: $dark-2;
+    border: 1px solid $border;
+    border-radius: 10px;
+    color: $text;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+
+    &::placeholder { color: $text-muted; opacity: 0.6; }
+
+    &:focus {
+      border-color: $brand;
+      box-shadow: 0 0 0 3px rgba($brand, 0.12);
+    }
+  }
+
+  .toggle-pw {
+    position: absolute;
+    right: 1rem;
+    background: none;
+    border: none;
+    color: $text-muted;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    padding: 0;
+    transition: color 0.2s;
+
+    &:hover { color: $text; }
+  }
+}
+
+// ── Submit Button ──────────────────────────────────
+.submit-btn {
+  width: 100%;
+  padding: 0.95rem;
+  background: $brand;
+  color: $dark;
+  border: none;
+  border-radius: 10px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 0.5rem;
+  transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+
+  &:hover:not(:disabled) {
+    background: $brand-dark;
+    box-shadow: 0 8px 24px rgba($brand, 0.3);
+    transform: translateY(-1px);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  &:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+  }
+}
+
+// ── Spinner ────────────────────────────────────────
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba($dark, 0.3);
+  border-top-color: $dark;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  display: block;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+// ── Divider ────────────────────────────────────────
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 1.25rem 0;
+  color: $text-muted;
+  font-size: 0.8rem;
+
+  &::before, &::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: $border;
+  }
+}
+
+// ── Google Button ──────────────────────────────────
+.google-btn {
+  width: 100%;
+  padding: 0.85rem;
+  background: $dark-2;
+  border: 1px solid $border;
+  border-radius: 10px;
+  color: $text;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  transition: background 0.2s, border-color 0.2s;
+
+  &:hover {
+    background: $dark-3;
+    border-color: rgba(255,255,255,0.15);
+  }
+}
+
+// ── Switch Text ────────────────────────────────────
+.switch-text {
+  text-align: center;
+  margin-top: 1.5rem;
+  font-size: 0.875rem;
+  color: $text-muted;
+
+  a {
+    color: $brand;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    margin-left: 0.25rem;
+
+    &:hover { text-decoration: underline; }
+  }
+}

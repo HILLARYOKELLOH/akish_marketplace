@@ -1,0 +1,39 @@
+<article class="card" [routerLink]="['/product', product.id]">
+  <div class="card-img-wrap">
+    <img [src]="product.image_url" [alt]="product.name" loading="lazy">
+    <div class="card-badges">
+      <span *ngIf="product.badge" class="badge-tag" [class.badge-sale]="product.badge === 'Sale'" [class.badge-bestseller]="product.badge === 'Best Seller'">
+        {{ product.badge }}
+      </span>
+      <span *ngIf="product.is_new" class="badge-tag badge-new">New</span>
+      <span *ngIf="discount > 0" class="badge-tag badge-discount">-{{ discount }}%</span>
+    </div>
+    <button class="wishlist-btn" (click)="toggleWishlist($event)" [class.active]="isWishlisted" aria-label="Wishlist">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+    </button>
+    <div class="card-overlay">
+      <button class="quick-add" (click)="addToCart($event)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        Add to Cart
+      </button>
+    </div>
+  </div>
+
+  <div class="card-body">
+    <div class="card-brand">{{ product.brand }}</div>
+    <h3 class="card-name">{{ product.name }}</h3>
+    <div class="card-rating">
+      <div class="stars">
+        <ng-container *ngFor="let s of stars(product.rating)">
+          <svg *ngIf="s === 'full'" width="12" height="12" viewBox="0 0 24 24" fill="#c9a84c" stroke="#c9a84c" stroke-width="1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg *ngIf="s === 'empty'" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#5a5856" stroke-width="1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </ng-container>
+      </div>
+      <span class="review-count">({{ product.review_count }})</span>
+    </div>
+    <div class="card-price">
+      <span class="price-current">Ksh {{ product.price.toLocaleString() }}</span>
+      <span *ngIf="product.original_price" class="price-original">Ksh {{ product.original_price.toLocaleString() }}</span>
+    </div>
+  </div>
+</article>

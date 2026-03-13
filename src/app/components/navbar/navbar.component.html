@@ -1,0 +1,62 @@
+<header class="navbar" [class.scrolled]="isScrolled">
+  <div class="container navbar-inner">
+    <!-- Logo -->
+    <a routerLink="/" class="logo">
+      <span class="logo-icon">✦</span>
+      <div class="logo-text">
+        <span class="logo-main">Nika</span><span class="logo-accent">Households</span>
+        <span class="logo-sub">EST. 2025</span>
+      </div>
+    </a>
+
+    <!-- Nav Links -->
+    <nav class="nav-links">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">Home</a>
+      <a routerLink="/" [queryParams]="{cat: 'Kitchen'}">Kitchen</a>
+      <a routerLink="/" [queryParams]="{cat: 'Bedroom'}">Bedroom</a>
+      <a routerLink="/" [queryParams]="{cat: 'Cleaning'}">Cleaning</a>
+      <a routerLink="/" [queryParams]="{cat: 'Bathroom'}">Bathroom</a>
+    </nav>
+
+    <!-- Actions -->
+    <div class="nav-actions">
+      <button class="icon-btn" (click)="toggleSearch()" [class.active]="searchOpen" aria-label="Search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </button>
+      <a routerLink="/cart" class="icon-btn cart-btn" aria-label="Cart">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="cart-count" *ngIf="cartCount > 0">{{ cartCount }}</span>
+      </a>
+      <button class="icon-btn" aria-label="Account">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </button>
+      <button class="mobile-menu-btn" (click)="mobileMenuOpen = !mobileMenuOpen" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Search Bar -->
+  <div class="search-bar" [class.open]="searchOpen">
+    <div class="container">
+      <input type="text" [(ngModel)]="searchQuery" (keyup.enter)="doSearch()" placeholder="Search products, brands, categories..." autofocus>
+      <button class="btn btn-primary" (click)="doSearch()">Search</button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" [class.open]="mobileMenuOpen">
+    <a routerLink="/" (click)="mobileMenuOpen=false">Home</a>
+    <a routerLink="/" [queryParams]="{cat:'Kitchen'}" (click)="mobileMenuOpen=false">Kitchen</a>
+    <a routerLink="/" [queryParams]="{cat:'Bedroom'}" (click)="mobileMenuOpen=false">Bedroom</a>
+    <a routerLink="/" [queryParams]="{cat:'Cleaning'}" (click)="mobileMenuOpen=false">Cleaning</a>
+    <a routerLink="/" [queryParams]="{cat:'Bathroom'}" (click)="mobileMenuOpen=false">Bathroom</a>
+    <a routerLink="/cart" (click)="mobileMenuOpen=false">Cart ({{ cartCount }})</a>
+  </div>
+</header>
+
+<!-- Toast Notification -->
+<div class="toast" [class.show]="notification">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+  {{ notification }}
+</div>

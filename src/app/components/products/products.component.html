@@ -1,0 +1,56 @@
+
+<section class="products-section" id="products">
+  <div class="container">
+    <!-- Header -->
+    <div class="section-header">
+      <div>
+        <span class="gold-line"></span>
+        <h2 class="section-title">Our Products</h2>
+        <p class="section-sub">Quality household products for every home</p>
+      </div>
+      <div class="sort-wrap">
+        <label for="sort">Sort by</label>
+        <select id="sort" [value]="sortBy" (change)="setSortBy($any($event.target).value)">
+          <option value="default">Featured</option>
+          <option value="price-asc">Price: Low → High</option>
+          <option value="price-desc">Price: High → Low</option>
+          <option value="rating">Top Rated</option>
+          <option value="newest">Newest</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Category Filter -->
+    <div class="category-tabs">
+      <button
+        *ngFor="let cat of categories"
+        class="cat-tab"
+        [class.active]="activeCategory === cat"
+        (click)="setCategory(cat)">
+        {{ cat }}
+      </button>
+    </div>
+
+    <!-- Grid -->
+    <div class="products-grid" *ngIf="!loading; else skeleton">
+      <app-product-card
+        *ngFor="let p of filtered; trackBy: trackById"
+        [product]="p"
+        class="fade-in">
+      </app-product-card>
+    </div>
+
+    <ng-template #skeleton>
+      <div class="products-grid">
+        <div class="skeleton-card" *ngFor="let i of [1,2,3,4,5,6,7,8]"></div>
+      </div>
+    </ng-template>
+
+    <div class="no-results" *ngIf="!loading && filtered.length === 0">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <h3>No products found</h3>
+      <p>Try a different category or search term</p>
+      <button class="btn btn-outline" (click)="setCategory('All')">View All Products</button>
+    </div>
+  </div>
+</section>
